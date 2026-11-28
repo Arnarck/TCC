@@ -78,6 +78,18 @@ public class PlayerHUD : MonoBehaviour
     public List<TextBox> free_text_boxes;
     public List<TextBox> living_text_boxes;
 
+    [Header("ANIMAÇÃO DAS FICHAS DE TURNO")]
+    public float distanciaSubidaFicha = 500f;
+    public float velocidadeFicha = 1400f;
+
+    private RectTransform[] fichasTurno;
+    private Vector2[] posicoesVisiveis;
+
+    private int fichaAtual = -1;
+    private int fichaDesejada = -1;
+
+    private bool fichasPreparadas;
+
     private void Awake()
     {
         GI.player_hud = this;
@@ -148,6 +160,8 @@ public class PlayerHUD : MonoBehaviour
                 secret_interaction_panel.SetActive(false);
             }
         }
+
+        atualizar_animacao_turno();
     }
 
     private void LateUpdate()
@@ -384,22 +398,26 @@ public class PlayerHUD : MonoBehaviour
 
     public void show_player_turn_message()
     {
-        player_turn_message.SetActive(true);
+        preparar_fichas_turno();
+        fichaDesejada = 0;
     }
 
     public void show_boss_turn_message()
     {
-        boss_turn_message.SetActive(true);
+        preparar_fichas_turno();
+        fichaDesejada = 1;
     }
 
     public void hide_player_turn_message()
     {
-        player_turn_message.SetActive(false);
+        if (fichaDesejada == 0)
+            fichaDesejada = -1;
     }
 
     public void hide_boss_turn_message()
     {
-        boss_turn_message.SetActive(false);
+        if (fichaDesejada == 1)
+            fichaDesejada = -1;
     }
 
     public void start_memorization_phase()
@@ -592,6 +610,89 @@ public class PlayerHUD : MonoBehaviour
         if (abrir)
         {
             update_scroll_view = true;
+        }
+    }
+
+    private void preparar_fichas_turno()
+    {
+        if (fichasPreparadas)
+            return;
+
+        fichasTurno = new RectTransform[]
+        {
+        player_turn_message.GetComponent<RectTransform>(),
+        boss_turn_message.GetComponent<RectTransform>()
+        };
+
+        posicoesVisiveis = new Vector2[2];
+
+        for (int i = 0; i < fichasTurno.Length; i++)
+        {
+            posicoesVisiveis[i] = fichasTurno[i].anchoredPosition;
+
+            fichasTurno[i].anchoredPosition =
+                posicoesVisiveis[i] + Vector2.up * distanciaSubidaFicha;
+
+            fichasTurno[i].gameObject.SetActive(false);
+        }
+
+        fichasPreparadas = true;
+    }
+
+    private void atualizar_animacao_turno()
+    {
+        if (!fichasPreparadas)
+            return;
+
+        float passo = velocidadeFicha * Time.deltaTime;
+
+        // Primeiro, retira a ficha do turno anterior.
+        if (fichaAtual != -1 && fichaAtual != fichaDesejada)
+        {
+            RectTransform ficha = fichasTurno[fichaAtual];
+
+            Vector2 foraDaTela =
+                posicoesVisiveis[fichaAtual]
+                + Vector2.up * distanciaSubidaFicha;
+
+            ficha.anchoredPosition = Vector2.MoveTowards(
+                ficha.anchoredPosition,
+                foraDaTela,
+                passo
+            );
+
+            if (ficha.anchoredPosition == foraDaTela)
+            {
+                ficha.gameObject.SetActive(false);
+                fichaAtual = -1;
+            }
+
+            // A próxima ficha ainda não pode entrar.
+            return;
+        }
+
+        // Só começa a entrada depois que a anterior saiu.
+        if (fichaAtual == -1 && fichaDesejada != -1)
+        {
+            fichaAtual = fichaDesejada;
+
+            fichasTurno[fichaAtual].anchoredPosition =
+                posicoesVisiveis[fichaAtual]
+                + Vector2.up * distanciaSubidaFicha;
+
+            fichasTurno[fichaAtual].gameObject.SetActive(true);
+        }
+
+        // Desce a ficha atual até a posição visível.
+        if (fichaAtual != -1)
+        {
+            RectTransform ficha = fichasTurno[fichaAtual];
+
+            ficha.anchoredPosition = Vector2.MoveTowards(
+                ficha.anchoredPosition,
+                posicoesVisiveis[fichaAtual],
+                passo
+            );
         }
     }
 }
