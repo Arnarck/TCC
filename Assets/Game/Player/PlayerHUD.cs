@@ -27,7 +27,7 @@ public class PlayerHUD : MonoBehaviour
     public Sprite resumed_sprite;
     public Sprite paused_sprite;
 
-    [Header("ABILITY HISTORY")]
+    [Header("HISTORY PANEL")]
     public CanvasGroup history_panel_group;
     public GameObject text_box_prefab;
     public Transform text_box_panel;
@@ -36,6 +36,10 @@ public class PlayerHUD : MonoBehaviour
     public Transform text_pool_parent;
     public ScrollRect scroll_rect;
     public RectTransform scroll_view_content;
+    public GameObject history_panel;
+    public Transform history_panel_page_transform;
+    public Transform history_panel_page_start_point;
+    public Transform history_panel_page_end_point;
 
     [Header("TRIO")]
     public TextMeshProUGUI card_ability_description_text;
@@ -72,7 +76,10 @@ public class PlayerHUD : MonoBehaviour
     public float show_memorization_phase_t;
     public float show_card_ability_description_t;
     public float hide_secret_interaction_message_t;
+    public float history_panel_animation_t;
     public Vector3 trio_image_start_position;
+    public Vector3 history_panel_page_start_position;
+    public Vector3 history_panel_page_end_position;
     public List<TextMeshProUGUI> free_texts;
     public List<TextMeshProUGUI> living_texts;
     public List<TextBox> free_text_boxes;
@@ -159,6 +166,19 @@ public class PlayerHUD : MonoBehaviour
             {
                 secret_interaction_panel.SetActive(false);
             }
+        }
+
+        if (history_panel_animation_t > 0f)
+        {
+            history_panel_animation_t -= dt*10f;
+            if (history_panel_animation_t <= 0f)
+            {
+                history_panel_animation_t = 0f;
+                history_panel.SetActive(!history_panel.activeInHierarchy);
+            }
+
+            history_panel_page_transform.position = Vector3.Lerp(history_panel_page_start_position, history_panel_page_end_position, 
+                                                                 1f - history_panel_animation_t);
         }
 
         atualizar_animacao_turno();
@@ -595,6 +615,18 @@ public class PlayerHUD : MonoBehaviour
 
     public void toggle_history_panel()
     {
+        history_panel_animation_t = 1f;
+        history_panel_page_start_position = history_panel_page_transform.position;
+        if (history_panel.activeInHierarchy)
+        {
+            history_panel_page_end_position = history_panel_page_start_point.position;
+        }
+        else
+        {
+            history_panel_page_end_position = history_panel_page_end_point.position;
+        }
+
+        return;
         if (history_panel_group == null)
         {
             Debug.LogWarning("Canvas Group");
