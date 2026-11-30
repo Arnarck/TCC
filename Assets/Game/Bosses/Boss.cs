@@ -1006,6 +1006,11 @@ public class Boss : MonoBehaviour
 
     public void kill_boss()
     {
+        for (int i = 0; i < cards_in_desk.Length; i++)
+        {
+            remove_card_from_desk(cards_in_desk[i], true);
+        }
+
         if (GI.card_system.current_boss_index < GI.card_system.bosses_in_game.Length - 1)
         {
             animator.SetTrigger("Lose");
