@@ -259,6 +259,13 @@ public class CardSystem : MonoBehaviour
                 }
             }
 
+            // Annoying Dwarf damages player
+            if (GI.player_card_game.is_card_in_hand(Card_Type.ANNOYING_DWARF))
+            {
+                GI.player_card_game.take_damage(5);
+                GI.player_hud.add_message_to_history_panel("<b>ANNOYING DWARF: </b>Is in hand. Player damaged by 2 points");
+            }
+
             // Remove points after some turns
             for (int i = 0; i < GI.player_card_game.cards_in_hand.Length; i++)
             {
