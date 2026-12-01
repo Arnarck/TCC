@@ -100,7 +100,6 @@ public class CardSystem : MonoBehaviour
 
                 // Start player and boss
                 GI.player_card_game.start_game();
-                GI.boss.start_game();
 
                 // Spawn cards in player hand
                 Card card_to_hand_1 = Instantiate(cards_prefabs[Random.Range(0, cards_prefabs.Length)]).GetComponent<Card>();
@@ -184,20 +183,28 @@ public class CardSystem : MonoBehaviour
         card.add_to_desk();
     }
 
-    public void start_game()
+    public void spawn_next_boss()
     {
         current_boss_index++;
-        GI.boss = bosses_in_game[current_boss_index];
 
+        if (current_boss_index <= bosses_in_game.Length)
+        {
+            GI.boss = bosses_in_game[current_boss_index];
+            GI.boss.init();
+        }
+    }
+
+    public void start_game()
+    {
         playing_card_game = true;
         round_count = 0;
         GI.player_card_game.init();
-        GI.boss.init();
         GI.player_first_person.gameObject.SetActive(false);
         GI.player_hud.show_card_game_hud();
         GI.player_hud.add_all_texts_to_pool();
         GI.player_hud.hide_gameplay_hud();
 
+        spawn_next_boss();
         remove_cards_from_desk();
 
         start_game_t = 4.2f;

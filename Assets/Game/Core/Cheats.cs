@@ -28,8 +28,15 @@ public class Cheats : MonoBehaviour
 
     public void kill_boss()
     {
-        GI.boss.take_damage(GI.boss.max_health);
-        GI.boss.kill_boss();
+        if (!GI.card_system.is_player_turn)
+        {
+            GI.card_system.update_turn();
+        }
+
+        GI.boss.remove_all_cards_from_desk();
+        GI.boss.gameObject.SetActive(false);
+
+        GI.card_system.spawn_next_boss();
     }
 
     // Used in UI/HUD

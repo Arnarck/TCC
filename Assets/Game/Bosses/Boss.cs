@@ -552,6 +552,11 @@ public class Boss : MonoBehaviour
     {
         gameObject.SetActive(true);
         GI.audio_player.play(Audio_Type.BOSS_INTRO);
+
+        health = max_health;
+        GI.player_hud.update_boss_health_text();
+
+        current_turn = 0;
     }
 
     public bool spawn_card_in_player_hand(GameObject card_prefab)
@@ -568,14 +573,6 @@ public class Boss : MonoBehaviour
         }
 
         return false;
-    }
-
-    public void start_game()
-    {
-        health = max_health;
-        GI.player_hud.update_boss_health_text();
-
-        current_turn = 0;
     }
 
     public void spawn_multicard_selector_in_desk(MultiCardSelector card_selector, Transform[] spawn_points)
@@ -1004,7 +1001,7 @@ public class Boss : MonoBehaviour
         GI.player_hud.update_boss_health_text();
     }
 
-    public void kill_boss()
+    public void remove_all_cards_from_desk()
     {
         for (int i = 0; i < cards_in_desk.Length; i++)
         {
@@ -1013,6 +1010,11 @@ public class Boss : MonoBehaviour
                 remove_card_from_desk(cards_in_desk[i], true);
             }
         }
+    }
+
+    public void kill_boss()
+    {
+        remove_all_cards_from_desk();
 
         if (GI.card_system.current_boss_index < GI.card_system.bosses_in_game.Length - 1)
         {
