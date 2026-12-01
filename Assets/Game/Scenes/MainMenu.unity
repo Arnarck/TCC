@@ -5765,6 +5765,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StageChips
       objectReference: {fileID: 0}
+    - target: {fileID: 3466578488087874592, guid: 8ac8c0a40d6967f4e909577690d01db7, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4166211717169833750, guid: 8ac8c0a40d6967f4e909577690d01db7, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.147
@@ -17398,7 +17402,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1282191716
 Transform:
   m_ObjectHideFlags: 0
