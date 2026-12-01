@@ -225,7 +225,17 @@ public class PlayerHUD : MonoBehaviour
     public void show_card_preview_hud(Card card)
     {
         card_preview_hud.SetActive(true);
-        card_preview_keyword_description_text.text = keywords_description[(int)card.keyword_type];
+        for (int i = 0; i < card.keywords.Length; i++)
+        {
+            if (i == 0)
+            {
+                card_preview_keyword_description_text.text = keywords_description[(int)card.keywords[i]];
+            }
+            else
+            {
+                card_preview_keyword_description_text.text += "\n\n" + keywords_description[(int)card.keywords[i]];
+            }
+        }
 
         if (card.families_in_trio_to_activate_ability.Length < 1)
         {
@@ -259,7 +269,17 @@ public class PlayerHUD : MonoBehaviour
     {
         boss_card_preview_hud.SetActive(true);
 
-        boss_card_keyword_description_text.text = keywords_description[(int)boss_card.keyword_type];
+        for (int i = 0; i < boss_card.keywords.Length; i++)
+        {
+            if (i == 0)
+            {
+                boss_card_keyword_description_text.text = keywords_description[(int)boss_card.keywords[i]];
+            }
+            else
+            {
+                boss_card_keyword_description_text.text += "\n\n" + keywords_description[(int)boss_card.keywords[i]];
+            }
+        }
 
         if (boss_card.disable_type == Boss_Card_Disable_Type.CHIPS)
         {

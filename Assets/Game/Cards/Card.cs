@@ -74,7 +74,7 @@ public class Card : MonoBehaviour
 {
     public Card_Type type;
     public Family_Type family_type;
-    public Keyword_Type keyword_type;
+    public Keyword_Type[] keywords;
     public Family_Type[] families_in_trio_to_activate_ability;
 
     [Header("HUD")]
