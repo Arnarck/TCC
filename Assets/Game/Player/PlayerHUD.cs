@@ -442,13 +442,23 @@ public class PlayerHUD : MonoBehaviour
 
     public void start_memorization_phase()
     {
-        card_game_hud.SetActive(false);
+        hide_gameplay_hud();
         show_memorization_phase_t = 0.7f;
+    }
+
+    public void hide_gameplay_hud()
+    {
+        card_game_hud.SetActive(false);
+    }
+
+    public void show_gameplay_hud()
+    {
+        card_game_hud.SetActive(true);
     }
 
     public void end_memorization_phase()
     {
-        card_game_hud.SetActive(true);
+        show_gameplay_hud();
     }
 
     public void show_card_game_hud()

@@ -196,6 +196,7 @@ public class CardSystem : MonoBehaviour
         GI.player_first_person.gameObject.SetActive(false);
         GI.player_hud.show_card_game_hud();
         GI.player_hud.add_all_texts_to_pool();
+        GI.player_hud.hide_gameplay_hud();
 
         remove_cards_from_desk();
 
