@@ -188,7 +188,7 @@ public class PlayerController : MonoBehaviour
                                 // 1) tira da seleção SEM disparar reorder
                                 selected_cards.Remove(card_to_move_to_desk);
                                 card_to_move_to_desk.select_card.Active();
-                                card_to_move_to_desk.disable_card_ability_description_canvas();
+                                card_to_move_to_desk.hide_card_ability_description_canvas();
                                 if (selected_cards.Count == 0) first_selected_hand_index = -1;
 
                                 // 2) acha e libera o slot na mão
@@ -305,6 +305,7 @@ public class PlayerController : MonoBehaviour
 
                             set_card_preview_animation_values(card.transform, cards_spawn_points[index]);
                             GI.player_hud.hide_card_preview_hud();
+                            card.hide_card_ability_description_canvas();
                         }
                         else if (!has_a_card_in_preview())
                         {
@@ -312,6 +313,7 @@ public class PlayerController : MonoBehaviour
 
                             set_card_preview_animation_values(card_in_preview.transform, card_preview_point);
                             GI.player_hud.show_card_preview_hud(card_in_preview);
+                            card.show_card_ability_description_canvas();
                         }
                     }
                     else if (boss_card)
@@ -324,6 +326,7 @@ public class PlayerController : MonoBehaviour
 
                             set_card_preview_animation_values(boss_card.transform, GI.boss.cards_spawn_points[index]);
                             GI.player_hud.hide_boss_card_preview_hud();
+                            boss_card.hide_card_ability_description_canvas();
                         }
                         else if (!has_a_card_in_preview())
                         {
@@ -337,6 +340,7 @@ public class PlayerController : MonoBehaviour
 
                             set_card_preview_animation_values(boss_card_in_preview.transform, card_preview_point);
                             GI.player_hud.show_boss_card_preview_hud(boss_card);
+                            boss_card.show_card_ability_description_canvas();
                         }
                     }
                 }
@@ -1345,7 +1349,7 @@ public class PlayerController : MonoBehaviour
 public int remove_card_from_hand(Card card, bool reorder = true)
 {
     deselect_card(card, reorder: false);
-    card.disable_card_ability_description_canvas();
+    card.hide_card_ability_description_canvas();
     for (int i = 0; i < cards_in_hand.Length; i++)
     {
         if (cards_in_hand[i] == card)
@@ -1398,7 +1402,7 @@ public int remove_card_from_hand(Card card, bool reorder = true)
     public int remove_card_from_hand(Card card)
     {
         deselect_card(card);
-        card.disable_card_ability_description_canvas();
+        card.hide_card_ability_description_canvas();
         for (int i = 0; i < cards_in_hand.Length; i++)
         {
             if (cards_in_hand[i] == card)

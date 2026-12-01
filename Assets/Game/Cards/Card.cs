@@ -190,7 +190,7 @@ public Material card_box_texture;
     {
         animator.SetTrigger("Ability_EatPig");
     }
-    public void disable_card_ability_description_canvas()
+    public void hide_card_ability_description_canvas()
     {
         ability_description_canvas.SetActive(false);
     }
@@ -342,6 +342,12 @@ public void play_demote_vfx()
         points_to_remove_after_x_turns = amount;
 
         update_points_text();
+    }
+
+    public void show_card_ability_description_canvas()
+    {
+        ability_description_canvas.SetActive(true);
+        ability_description_text.text = ability_description;
     }
 
     public void destroy()

@@ -7,12 +7,12 @@ public class CardCollider : MonoBehaviour
 
     private void OnMouseEnter()
     {
-        if (card && !card.is_in_desk && !GI.player_card_game.cards_in_trio.Contains(card))
+        if (card && !card.is_in_desk && !GI.player_card_game.cards_in_trio.Contains(card) && GI.player_card_game.card_in_preview != card)
         {
-            card.ability_description_canvas.SetActive(true);
-            card.ability_description_text.text = card.ability_description;
+            card.show_card_ability_description_canvas();
         }
-        else if (boss_card && GI.player_card_game.boss_card_in_preview != boss_card)
+        else if (boss_card && GI.player_card_game.boss_card_in_preview != boss_card && 
+                 GI.player_card_game.boss_card_in_preview != boss_card)
         {
             boss_card.show_card_ability_description_canvas();
         }
@@ -20,11 +20,11 @@ public class CardCollider : MonoBehaviour
 
     private void OnMouseExit()
     {
-        if (card && !card.is_in_desk)
+        if (card && !card.is_in_desk && GI.player_card_game.card_in_preview != card)
         {
-            card.disable_card_ability_description_canvas();
+            card.hide_card_ability_description_canvas();
         }
-        else if (boss_card)
+        else if (boss_card && GI.player_card_game.boss_card_in_preview != boss_card)
         {
             boss_card.hide_card_ability_description_canvas();
         }
