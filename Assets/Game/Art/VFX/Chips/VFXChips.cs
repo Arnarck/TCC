@@ -63,7 +63,7 @@ public class VFXChips : MonoBehaviour
                     if (RemoveOneChip())
                     {
                         // RemoveChip possui animação de 2 segundos.
-                        yield return new WaitForSeconds(2.1f);
+                        yield return new WaitForSeconds(delay);
                     }
                 }
             }
