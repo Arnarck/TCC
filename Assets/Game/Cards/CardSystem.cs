@@ -243,6 +243,22 @@ public class CardSystem : MonoBehaviour
                 i--;
             }
 
+            // Demote SLEEPING BEAUTY
+            if (GI.player_card_game.is_card_in_hand(Card_Type.SLEEPING_BEAUTY))
+            {
+                for (int i = 0; i < GI.player_card_game.cards_in_hand.Length; i++)
+                {
+                    Card current_card = GI.player_card_game.cards_in_hand[i];
+                    if (current_card && current_card.type == Card_Type.SLEEPING_BEAUTY)
+                    {
+                        current_card.remove_points(2);
+                        current_card.play_demote_vfx();
+
+                        GI.player_hud.add_message_to_history_panel("<b>SLEEPING BEAUTY: </b><b>DEMOTED</b> by 2 points");
+                    }
+                }
+            }
+
             // Remove points after some turns
             for (int i = 0; i < GI.player_card_game.cards_in_hand.Length; i++)
             {

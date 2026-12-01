@@ -1244,22 +1244,6 @@ public class PlayerController : MonoBehaviour
         // Demote Sleeping Beauty once
         if (actions_remaining < 1)
         {
-            if (is_card_in_hand(Card_Type.SLEEPING_BEAUTY))
-            {
-                for (int i = 0; i < cards_in_hand.Length; i++)
-                {
-                    Card current_card = cards_in_hand[i];
-                    if (current_card && current_card.type == Card_Type.SLEEPING_BEAUTY && current_card.has_improved_after_a_trio)
-                    {
-                        current_card.remove_points(2);
-                        current_card.play_demote_vfx();
-                        current_card.has_improved_after_a_trio = false;
-
-                        GI.player_hud.add_message_to_history_panel("<b>SLEEPING BEAUTY: </b><b>DEMOTED</b> by 2 points");
-                    }
-                }
-            }
-
             if (is_card_in_hand(Card_Type.ANNOYING_DWARF))
             {
                 take_damage(5);
