@@ -14609,7 +14609,7 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: {x: -0.00000000834465, y: 0.024775974, z: -0.0000000023841857}
+        value: {x: -0.0039, y: 0.0221, z: -0.0009}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
         tangentMode: 0
@@ -15756,7 +15756,7 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: {x: 0.0006796157, y: 0.024220914, z: 0.0007089746}
+        value: {x: 0.0032, y: 0.0219, z: 0.0041}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
         tangentMode: 0
@@ -40178,6 +40178,15 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
+      path: 3460202238
+      attribute: 1
+      script: {fileID: 0}
+      typeID: 4
+      customType: 0
+      isPPtrCurve: 0
+      isIntCurve: 0
+      isSerializeReferenceCurve: 0
+    - serializedVersion: 2
       path: 3165637005
       attribute: 1
       script: {fileID: 0}
@@ -41241,15 +41250,6 @@ AnimationClip:
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
       path: 2195388146
-      attribute: 1
-      script: {fileID: 0}
-      typeID: 4
-      customType: 0
-      isPPtrCurve: 0
-      isIntCurve: 0
-      isSerializeReferenceCurve: 0
-    - serializedVersion: 2
-      path: 3460202238
       attribute: 1
       script: {fileID: 0}
       typeID: 4
@@ -111203,7 +111203,7 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: -0.00000000834465
+        value: -0.0039
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -111242,7 +111242,7 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 0.024775974
+        value: 0.0221
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -111281,7 +111281,7 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: -0.0000000023841857
+        value: -0.0009
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -114884,7 +114884,7 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 0.0006796157
+        value: 0.0032
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -114923,7 +114923,7 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 0.024220914
+        value: 0.0219
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -114962,7 +114962,7 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 0.0007089746
+        value: 0.0041
         inSlope: 0
         outSlope: 0
         tangentMode: 0
