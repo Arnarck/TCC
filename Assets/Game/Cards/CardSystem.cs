@@ -187,10 +187,14 @@ public class CardSystem : MonoBehaviour
     {
         current_boss_index++;
 
-        if (current_boss_index <= bosses_in_game.Length)
+        if (current_boss_index < bosses_in_game.Length)
         {
             GI.boss = bosses_in_game[current_boss_index];
             GI.boss.init();
+        }
+        else
+        {
+            GI.player_card_game.win();
         }
     }
 
@@ -203,6 +207,7 @@ public class CardSystem : MonoBehaviour
         GI.player_hud.show_card_game_hud();
         GI.player_hud.add_all_texts_to_pool();
         GI.player_hud.hide_gameplay_hud();
+        GI.player_hud.update_rounds_until_memorization_phase();
 
         spawn_next_boss();
         remove_cards_from_desk();
@@ -278,6 +283,7 @@ public class CardSystem : MonoBehaviour
             }
             vfxTurn.OffLight();
             __start_player_turn();
+            GI.player_hud.update_rounds_until_memorization_phase();
         }
     }
     private IEnumerator ReshuffleDesk()

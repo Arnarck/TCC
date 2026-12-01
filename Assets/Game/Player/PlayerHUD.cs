@@ -10,6 +10,7 @@ public class PlayerHUD : MonoBehaviour
     public TextMeshProUGUI boss_health_text;
     public TextMeshProUGUI player_health_text;
     public TextMeshProUGUI actions_remaining_text;
+    public TextMeshProUGUI rounds_until_memorization_phase_text;
     public GameObject secret_interaction_panel;
     public GameObject memorization_phase_panel;
     public GameObject player_turn_message;
@@ -193,6 +194,11 @@ public class PlayerHUD : MonoBehaviour
 
             update_scroll_view = false;
         }
+    }
+
+    public void update_rounds_until_memorization_phase()
+    {
+        rounds_until_memorization_phase_text.text = (3 - (GI.card_system.round_count % 3)).ToString();
     }
 
     public void show_memorization_phase_panel()
