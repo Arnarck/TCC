@@ -11,8 +11,7 @@ public class CardCollider : MonoBehaviour
         {
             card.show_card_ability_description_canvas();
         }
-        else if (boss_card && GI.player_card_game.boss_card_in_preview != boss_card && 
-                 GI.player_card_game.boss_card_in_preview != boss_card)
+        else if (boss_card && GI.player_card_game.boss_card_in_preview != boss_card)
         {
             boss_card.show_card_ability_description_canvas();
         }
