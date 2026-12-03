@@ -17235,10 +17235,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Palco
       objectReference: {fileID: 0}
-    - target: {fileID: 5694028209518858551, guid: 6403dc4bdc63ecf4aa271571df414ef1, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.789
-      objectReference: {fileID: 0}
     - target: {fileID: 6200465301442332549, guid: 6403dc4bdc63ecf4aa271571df414ef1, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.31411
@@ -17278,22 +17274,6 @@ PrefabInstance:
     - target: {fileID: 6200465301442332549, guid: 6403dc4bdc63ecf4aa271571df414ef1, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9180914637872475659, guid: 6403dc4bdc63ecf4aa271571df414ef1, type: 3}
-      propertyPath: ShapeModule.angle
-      value: 40.06
-      objectReference: {fileID: 0}
-    - target: {fileID: 9180914637872475659, guid: 6403dc4bdc63ecf4aa271571df414ef1, type: 3}
-      propertyPath: ShapeModule.radius.value
-      value: 1.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9180914637872475659, guid: 6403dc4bdc63ecf4aa271571df414ef1, type: 3}
-      propertyPath: InitialModule.startSize.scalar
-      value: 0.7
-      objectReference: {fileID: 0}
-    - target: {fileID: 9180914637872475659, guid: 6403dc4bdc63ecf4aa271571df414ef1, type: 3}
-      propertyPath: InitialModule.startSize.minScalar
-      value: 0.3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
