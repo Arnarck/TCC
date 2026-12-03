@@ -7,6 +7,7 @@ public class CameraMenu : MonoBehaviour
     public GameObject painelTitle;
     public Transform posicaoInicial;
     public Transform posicaoMenu;
+    public GameObject luz;
 
     private bool chegouNoMenu;
 
@@ -38,6 +39,8 @@ public class CameraMenu : MonoBehaviour
                 posicaoMenu.position,
                 posicaoMenu.rotation
             );
+            
+            luz.SetActive(true);
 
             chegouNoMenu = true;
         }

@@ -11213,8 +11213,8 @@ Transform:
   m_GameObject: {fileID: 826428541}
   serializedVersion: 2
   m_LocalRotation: {x: 0.34599674, y: 0.61667365, z: -0.6166735, w: 0.3459968}
-  m_LocalPosition: {x: 0.27601838, y: 0.00000071525574, z: -1.4390905}
-  m_LocalScale: {x: 18.360378, y: 15.674186, z: 0.62908}
+  m_LocalPosition: {x: -0.3717, y: 0.00000071525574, z: -1.4390905}
+  m_LocalScale: {x: 18.360378, y: 16.559776, z: 0.62908}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 263705966}
@@ -18677,6 +18677,7 @@ MonoBehaviour:
   painelTitle: {fileID: 1925318490}
   posicaoInicial: {fileID: 487001646}
   posicaoMenu: {fileID: 961662734}
+  luz: {fileID: 2143834036}
 --- !u!1001 &1329730677
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -30669,7 +30670,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2143834037
 Transform:
   m_ObjectHideFlags: 0
@@ -30679,7 +30680,7 @@ Transform:
   m_GameObject: {fileID: 2143834036}
   serializedVersion: 2
   m_LocalRotation: {x: -0.0000001637538, y: 0.87210804, z: -0.00000013339898, w: 0.48931345}
-  m_LocalPosition: {x: -2.9026275, y: 2.1380038, z: 5.3579226}
+  m_LocalPosition: {x: -1.764, y: 2.1380038, z: 7.306}
   m_LocalScale: {x: 0.55806, y: 0.55806, z: 0.55806}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -30725,7 +30726,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.8584906, g: 0.5079855, b: 0, a: 1}
-  m_Intensity: 4.02
+  m_Intensity: 1903
   m_Range: 2.67
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208

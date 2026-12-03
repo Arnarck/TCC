@@ -17,7 +17,7 @@ RenderSettings:
   m_Fog: 1
   m_FogColor: {r: 0, g: 0.047597073, b: 0.13207549, a: 1}
   m_FogMode: 3
-  m_FogDensity: 0.115
+  m_FogDensity: 0.158
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
   m_AmbientSkyColor: {r: 0.5188679, g: 0.16016251, b: 0.05139729, a: 1}
@@ -16961,7 +16961,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6200465301442332549, guid: 6403dc4bdc63ecf4aa271571df414ef1, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.31411
+      value: 0.294
       objectReference: {fileID: 0}
     - target: {fileID: 6200465301442332549, guid: 6403dc4bdc63ecf4aa271571df414ef1, type: 3}
       propertyPath: m_LocalPosition.y
@@ -16969,7 +16969,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6200465301442332549, guid: 6403dc4bdc63ecf4aa271571df414ef1, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 11.62316
+      value: 12.059
       objectReference: {fileID: 0}
     - target: {fileID: 6200465301442332549, guid: 6403dc4bdc63ecf4aa271571df414ef1, type: 3}
       propertyPath: m_LocalRotation.w
