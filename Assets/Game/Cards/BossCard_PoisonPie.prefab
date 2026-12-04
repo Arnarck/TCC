@@ -22,8 +22,8 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7648149308236499770, guid: e1819a70f4757a54bbf86f783ba2845f, type: 3}
       propertyPath: ability_description
-      value: "Picks a Colum. In 2 turns characters in it are <b>DEMOTED</b> by 10
-        (don\u2019t affect Dwarfs, change colum after activated)"
+      value: Picks a Colum. In 2 turns characters in it are <b>DEMOTED</b> by 10
+        (change colum after activated)
       objectReference: {fileID: 0}
     - target: {fileID: -7648149308236499770, guid: e1819a70f4757a54bbf86f783ba2845f, type: 3}
       propertyPath: keywords.Array.size
