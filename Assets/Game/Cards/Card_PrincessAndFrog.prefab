@@ -78,7 +78,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5917914737427504582, guid: 577c211cffe42c14499e25b5faadaf2c, type: 3}
       propertyPath: family_type
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5917914737427504582, guid: 577c211cffe42c14499e25b5faadaf2c, type: 3}
       propertyPath: ability_type
@@ -97,7 +97,7 @@ PrefabInstance:
       value: 'When played in a trio, <b>PROMOTE</b> all characters in trio by 2
 
         <sprite
-        name="paw">: Instead, do nothing'
+        name="candy">: Instead, do nothing'
       objectReference: {fileID: 0}
     - target: {fileID: 5917914737427504582, guid: 577c211cffe42c14499e25b5faadaf2c, type: 3}
       propertyPath: keywords.Array.size

@@ -1050,7 +1050,7 @@ public class PlayerController : MonoBehaviour
                 } break;
             case Card_Type.PRINCESS_AND_FROG:
                 {
-                    if (!is_family_type_in_trio(Family_Type.PAW))
+                    if (!is_family_type_in_trio(Family_Type.CANDY))
                     {
                         for (int i = 0; i < cards_in_trio.Count; i++)
                         {
@@ -1063,7 +1063,7 @@ public class PlayerController : MonoBehaviour
                     }
                     else
                     {
-                        GI.player_hud.add_message_to_history_panel("<b>PRINCESS AND FROG: </b>There is a card of <b>PAW</b> Family " +
+                        GI.player_hud.add_message_to_history_panel("<b>PRINCESS AND FROG: </b>There is a card of <b>CANDY</b> Family " +
                                                                    "in trio. Ability ignored");
                     }
                 } break;
