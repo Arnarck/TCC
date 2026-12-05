@@ -22,8 +22,8 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7648149308236499770, guid: e1819a70f4757a54bbf86f783ba2845f, type: 3}
       propertyPath: ability_description
-      value: After a character from a random secret family is <b>SCORED,</b> <b>DEMOTE</b>
-        all characters from that family by 2
+      value: After a character from a random family is played, <b>DEMOTE</b> all
+        characters from that family by 2
       objectReference: {fileID: 0}
     - target: {fileID: -7648149308236499770, guid: e1819a70f4757a54bbf86f783ba2845f, type: 3}
       propertyPath: keywords.Array.size
@@ -80,6 +80,10 @@ PrefabInstance:
     - target: {fileID: 1976000910278940462, guid: e1819a70f4757a54bbf86f783ba2845f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1976000910278940462, guid: e1819a70f4757a54bbf86f783ba2845f, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6513423077981549246, guid: e1819a70f4757a54bbf86f783ba2845f, type: 3}
       propertyPath: m_Name
