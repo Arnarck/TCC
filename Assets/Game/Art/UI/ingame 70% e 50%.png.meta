@@ -207,13 +207,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Boss1
+      name: ingame 70% e 50%_2
       rect:
         serializedVersion: 2
-        x: 14
-        y: 394
-        width: 332
-        height: 204
+        x: 393
+        y: 18
+        width: 96
+        height: 125
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -222,20 +222,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 884c8e8f6de15b24cb8f73abc56ff82c
-      internalID: -466356082
+      spriteID: 1e2fee1d804390a44a6f6f8d881e534f
+      internalID: 833727689
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Boss2
+      name: ingame 70% e 50%_3
       rect:
         serializedVersion: 2
-        x: 368
-        y: 393
-        width: 332
-        height: 205
+        x: 251
+        y: 34
+        width: 94
+        height: 97
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -244,52 +244,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: befc8c4f4384e744d86c5c3f766e31d8
-      internalID: -672678387
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Boss3
-      rect:
-        serializedVersion: 2
-        x: 722
-        y: 394
-        width: 334
-        height: 205
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e9228e576b5e54547a37c2a43da838ec
-      internalID: 1572256056
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: YourChips
-      rect:
-        serializedVersion: 2
-        x: 13
-        y: 165
-        width: 334
-        height: 206
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5a5a234d3d9cf754bac532cffa7ccafe
-      internalID: -1842274686
+      spriteID: d47beb3c9aecf664589b7e85c7dece39
+      internalID: -1449665923
       vertices: []
       indices: 
       edges: []
@@ -317,6 +273,8 @@ TextureImporter:
       bg_pannel2: 1509724163
       ingame 70% e 50%_0: -861683927
       ingame 70% e 50%_1: -1265023222
+      ingame 70% e 50%_2: 833727689
+      ingame 70% e 50%_3: -1449665923
       s: 1641635620
       w: 988740680
   mipmapLimitGroupName: 
