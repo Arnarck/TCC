@@ -18,11 +18,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7648149308236499770, guid: e1819a70f4757a54bbf86f783ba2845f, type: 3}
       propertyPath: ability_description
-      value: 'When a character from family [icon] is <b>PLAYED</b>, <b>PROMOTE</b>
+      value: 'When a character from a random secre family is <b>PLAYED</b>, <b>PROMOTE</b>
         them by 5.
 
-        Characters from other families in your hand and trio
-        are <b>DEMOTED</b> by 2'
+        Characters from other families are <b>DEMOTED</b> by
+        2'
       objectReference: {fileID: 0}
     - target: {fileID: -7648149308236499770, guid: e1819a70f4757a54bbf86f783ba2845f, type: 3}
       propertyPath: keywords.Array.size

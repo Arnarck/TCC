@@ -641,7 +641,7 @@ public class Boss : MonoBehaviour
         // Add cards to desk
         if (entered_phase_2)
         {
-            if (type == Boss_Type.CAT)
+       /*     if (type == Boss_Type.CAT)
             {
                 spawn_card_in_desk(Boss_Abilities.REMOVE_PLAYER_POINTS_WHEN_SELECTING_A_CARD_FROM_A_ROW);
             }
@@ -652,7 +652,7 @@ public class Boss : MonoBehaviour
             else
             {
                 spawn_card_in_desk(Boss_Abilities.DESTROY_TRIO_CARD_ON_THE_LEFT);
-            }
+            }*/
         }
 
         switch (type)
