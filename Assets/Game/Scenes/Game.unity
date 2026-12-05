@@ -22049,11 +22049,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1544826024901017150, guid: c62625da4c688a74a8b10e67bb384ce5, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.408
+      value: 0.648
       objectReference: {fileID: 0}
     - target: {fileID: 1544826024901017150, guid: c62625da4c688a74a8b10e67bb384ce5, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.283
+      value: 0.193
       objectReference: {fileID: 0}
     - target: {fileID: 2015766078982199752, guid: c62625da4c688a74a8b10e67bb384ce5, type: 3}
       propertyPath: m_LocalPosition.x
@@ -22095,17 +22095,25 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2443268298930625341, guid: c62625da4c688a74a8b10e67bb384ce5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.579
+      objectReference: {fileID: 0}
+    - target: {fileID: 2443268298930625341, guid: c62625da4c688a74a8b10e67bb384ce5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.271
+      objectReference: {fileID: 0}
     - target: {fileID: 2514551748859005464, guid: c62625da4c688a74a8b10e67bb384ce5, type: 3}
       propertyPath: m_Name
       value: BossStacksChips
       objectReference: {fileID: 0}
     - target: {fileID: 2894766252034113656, guid: c62625da4c688a74a8b10e67bb384ce5, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.465
+      value: -0.583
       objectReference: {fileID: 0}
     - target: {fileID: 2894766252034113656, guid: c62625da4c688a74a8b10e67bb384ce5, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.213
+      value: 0.222
       objectReference: {fileID: 0}
     - target: {fileID: 3004947951629317081, guid: c62625da4c688a74a8b10e67bb384ce5, type: 3}
       propertyPath: delay
@@ -22115,6 +22123,14 @@ PrefabInstance:
       propertyPath: cardSystem
       value: 
       objectReference: {fileID: 1213184656}
+    - target: {fileID: 6721059948580506083, guid: c62625da4c688a74a8b10e67bb384ce5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.57
+      objectReference: {fileID: 0}
+    - target: {fileID: 6721059948580506083, guid: c62625da4c688a74a8b10e67bb384ce5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.351
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
