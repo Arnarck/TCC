@@ -7949,6 +7949,18 @@ PrefabInstance:
       propertyPath: m_Resource
       value: 
       objectReference: {fileID: 8300000, guid: 1d7b044fa9a7c7245ba4912e51cd5e84, type: 3}
+    - target: {fileID: 8217260597985855969, guid: 649208b9d5740944d8144e6e73d9cabd, type: 3}
+      propertyPath: audios.Array.size
+      value: 23
+      objectReference: {fileID: 0}
+    - target: {fileID: 8217260597985855969, guid: 649208b9d5740944d8144e6e73d9cabd, type: 3}
+      propertyPath: 'audios.Array.data[21]'
+      value: 
+      objectReference: {fileID: 6748650045855556921}
+    - target: {fileID: 8217260597985855969, guid: 649208b9d5740944d8144e6e73d9cabd, type: 3}
+      propertyPath: 'audios.Array.data[22]'
+      value: 
+      objectReference: {fileID: 3695669752777188422}
     - target: {fileID: 8390579411670632880, guid: 649208b9d5740944d8144e6e73d9cabd, type: 3}
       propertyPath: m_Resource
       value: 
@@ -22207,6 +22219,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f186efd3f38f6bd4a9b157d63a200fe2, type: 3}
+--- !u!82 &3695669752777188422 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 5289966783799800585, guid: f186efd3f38f6bd4a9b157d63a200fe2, type: 3}
+  m_PrefabInstance: {fileID: 3695669752777188421}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &4173459804958697992
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22862,6 +22879,11 @@ PrefabInstance:
       addedObject: {fileID: 1391842744}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b24302fa4d4883f4885c7833a0cb9aec, type: 3}
+--- !u!82 &6748650045855556921 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 5333017421092265336, guid: b24302fa4d4883f4885c7833a0cb9aec, type: 3}
+  m_PrefabInstance: {fileID: 6748650045855556920}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7483910489145543099
 PrefabInstance:
   m_ObjectHideFlags: 0
