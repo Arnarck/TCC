@@ -311,18 +311,23 @@ public class MainMenu : MonoBehaviour
         GI.audio_player.play(Audio_Type.BUTTON_CLICK);
     }
 
-    public void update_master_volume()
-    {
-        PlayerPrefs.SetFloat("master_volume", master_volume_slider.value);
-    }
+public void update_master_volume()
+{
+    PlayerPrefs.SetFloat("master_volume", master_volume_slider.value);
+    GI.audio_player.update_volumes();
+}
 
-    public void update_sfx_volume()
-    {
-        PlayerPrefs.SetFloat("sfx_volume", sfx_volume_slider.value);
-    }
+public void update_sfx_volume()
+{
+    PlayerPrefs.SetFloat("sfx_volume", sfx_volume_slider.value);
+    GI.audio_player.update_volumes();
+}
 
-    public void update_music_volume()
-    {
-        PlayerPrefs.SetFloat("music_volume", music_volume_slider.value);
-    }
+public void update_music_volume()
+{
+    PlayerPrefs.SetFloat("music_volume", music_volume_slider.value);
+    GI.audio_player.update_volumes();
+}
+
+
 }

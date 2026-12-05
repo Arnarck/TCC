@@ -39,10 +39,21 @@ public enum Audio_Type
 public class AudioPlayer : MonoBehaviour
 {
     public AudioSource[] audios;
+    private float[] base_volumes;
 
     void Awake()
     {
         GI.audio_player = this;
+
+        // Salva os volumes originais configurados no Inspector
+        base_volumes = new float[audios.Length];
+        for (int i = 0; i < audios.Length; i++)
+        {
+            if (audios[i] != null)
+            {
+                base_volumes[i] = audios[i].volume;
+            }
+        }
 
         // Creates data
         if (!PlayerPrefs.HasKey("master_volume"))
@@ -52,24 +63,7 @@ public class AudioPlayer : MonoBehaviour
             PlayerPrefs.SetFloat("music_volume", 1f);
         }
 
-        float master_volume = PlayerPrefs.GetFloat("master_volume");
-        float sfx_volume    = PlayerPrefs.GetFloat("sfx_volume");
-        float music_volume  = PlayerPrefs.GetFloat("music_volume");
-
-        // Update all audio volumes
-        for (int i = 0; i < audios.Length; i++)
-        {
-            if (i == (int)Audio_Type.GAMEPLAY_MUSIC || i == (int)Audio_Type.MAIN_MENU_MUSIC)
-            {
-                // Music
-                audios[i].volume = audios[i].volume*master_volume*music_volume;
-            }
-            else
-            {
-                // SFX
-                audios[i].volume = audios[i].volume*master_volume*sfx_volume;
-            }
-        }
+        update_volumes();
     }
 
     private void Start()
@@ -93,9 +87,34 @@ public class AudioPlayer : MonoBehaviour
         
     }
 
+    public void update_volumes()
+    {
+        float master_volume = PlayerPrefs.GetFloat("master_volume", 1f);
+        float sfx_volume    = PlayerPrefs.GetFloat("sfx_volume", 1f);
+        float music_volume  = PlayerPrefs.GetFloat("music_volume", 1f);
+
+        // Update all audio volumes
+        for (int i = 0; i < audios.Length; i++)
+        {
+            if (audios[i] == null) continue;
+
+            if (i == (int)Audio_Type.GAMEPLAY_MUSIC || i == (int)Audio_Type.MAIN_MENU_MUSIC)
+            {
+                // Music
+                audios[i].volume = base_volumes[i] * master_volume * music_volume;
+            }
+            else
+            {
+                // SFX
+                audios[i].volume = base_volumes[i] * master_volume * sfx_volume;
+            }
+        }
+    }
+
     public void play(Audio_Type type)
     {
         audios[(int)type].Play();
         Debug.Log("Playing: " + type);
     }
 }
+
