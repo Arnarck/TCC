@@ -30,8 +30,8 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7648149308236499770, guid: e1819a70f4757a54bbf86f783ba2845f, type: 3}
       propertyPath: ability_description
-      value: "In 2 turns, <b>DESTROY</b> a character in the opponent\u2019s hand
-        and  <b>CREATE</b> a \"Bad Apple\" in their hand"
+      value: "<b>DESTROY</b> a character in the opponent\u2019s hand and  <b>CREATE</b>
+        a \"Bad Apple\" in it's place"
       objectReference: {fileID: 0}
     - target: {fileID: -7648149308236499770, guid: e1819a70f4757a54bbf86f783ba2845f, type: 3}
       propertyPath: keywords.Array.size
