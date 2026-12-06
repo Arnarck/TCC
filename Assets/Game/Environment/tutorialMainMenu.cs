@@ -33,7 +33,7 @@ public class tutorialMainMenu : MonoBehaviour
 
     public void hide_tutorial_menu()
     {
-        GI.player_card_game.unpause_game();
+      //  GI.player_card_game.unpause_game();
 
         //pause_ui.SetActive(false);
         tutorial_menu.SetActive(false);
