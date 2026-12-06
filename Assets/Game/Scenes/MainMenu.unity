@@ -176,7 +176,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Modeladora 3D, anima\xE7\xE3o (personagens)"
+  m_text: 3D Artist, Animation (Characters)
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a77139dc3153650438755e458b229926, type: 2}
   m_sharedMaterial: {fileID: 4379031410560123752, guid: a77139dc3153650438755e458b229926, type: 2}
@@ -702,7 +702,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Programador, QA '
+  m_text: 'Programmer, QA '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a77139dc3153650438755e458b229926, type: 2}
   m_sharedMaterial: {fileID: 4379031410560123752, guid: a77139dc3153650438755e458b229926, type: 2}
@@ -11643,7 +11643,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Level Design, Ilustra\xE7\xE3o "
+  m_text: Level Design, Illustration
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a77139dc3153650438755e458b229926, type: 2}
   m_sharedMaterial: {fileID: 4379031410560123752, guid: a77139dc3153650438755e458b229926, type: 2}
@@ -12342,7 +12342,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Gerente, Game Design, Documenta\xE7\xE3o, QA "
+  m_text: Project Manager, Game Design, QA
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a77139dc3153650438755e458b229926, type: 2}
   m_sharedMaterial: {fileID: 4379031410560123752, guid: a77139dc3153650438755e458b229926, type: 2}
@@ -13221,7 +13221,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Level Design, HUD Design, Modelagem 3D '
+  m_text: Level Design, HUD Design, 3D Modeling
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a77139dc3153650438755e458b229926, type: 2}
   m_sharedMaterial: {fileID: 4379031410560123752, guid: a77139dc3153650438755e458b229926, type: 2}
@@ -16682,7 +16682,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1007797534
 RectTransform:
   m_ObjectHideFlags: 0
@@ -17332,7 +17332,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Ilustra\xE7\xE3o, Texturiza\xE7\xE3o, HUD design "
+  m_text: Illustration, Texturing, HUD Design
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a77139dc3153650438755e458b229926, type: 2}
   m_sharedMaterial: {fileID: 4379031410560123752, guid: a77139dc3153650438755e458b229926, type: 2}
@@ -23949,7 +23949,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Modelador 3D (cen\xE1rio) "
+  m_text: 3D Artist (Environment)
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a77139dc3153650438755e458b229926, type: 2}
   m_sharedMaterial: {fileID: 4379031410560123752, guid: a77139dc3153650438755e458b229926, type: 2}
@@ -29340,7 +29340,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Orientador
+  m_text: Faculty Advisor
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a77139dc3153650438755e458b229926, type: 2}
   m_sharedMaterial: {fileID: 4379031410560123752, guid: a77139dc3153650438755e458b229926, type: 2}
@@ -31170,7 +31170,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Programadora, Modeladora 3D (cen\xE1rio) "
+  m_text: Programmer, 3D Artist (Environment)
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a77139dc3153650438755e458b229926, type: 2}
   m_sharedMaterial: {fileID: 4379031410560123752, guid: a77139dc3153650438755e458b229926, type: 2}
