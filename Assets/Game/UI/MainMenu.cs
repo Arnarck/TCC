@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using System.Collections;
 using System.Collections.Generic;
 
 public enum Menu_Type
@@ -56,6 +57,35 @@ public class MainMenu : MonoBehaviour
     public Quaternion panel_quit_start_rotation;
     public Vector3[] archives_start_position;
     public Quaternion[] archives_start_rotation;
+
+    [Header("CREDITOS - GRUPOS")]
+    public RectTransform grupoCreditosAnimado;
+    public RectTransform grupoCreditosAlinhado;
+    public RectTransform grupoCreditosFolhaPuxada;
+    public RectTransform grupoCreditosFinal;
+
+    [Header("CREDITOS - PECAS ORIGINAIS DO MENU")]
+    public GameObject fundoOriginal;
+    public GameObject folhaOriginal;
+    public GameObject frenteOriginal;
+
+    [Header("CREDITOS - DURACAO")]
+    public float tempoGiroCreditos = 0.6f;
+    public float tempoPuxarFolha = 0.5f;
+    public float tempoDeslizarPasta = 0.6f;
+
+    private bool creditosAnimando;
+    private EstadoParteCreditos[] inicioCreditos;
+    private GameObject[] objetosOriginaisCreditos;
+    private bool[] estadosOriginaisCreditos;
+
+    private struct EstadoParteCreditos
+    {
+        public Vector3 posicao;
+        public Quaternion rotacao;
+        public Vector3 escala;
+        public Vector2 tamanho;
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
@@ -248,12 +278,51 @@ public class MainMenu : MonoBehaviour
 
     public void go_to_credits_menu()
     {
-        main_menu.SetActive(false);
-        next_menu = Menu_Type.CREDITS;
+        if (creditosAnimando || current_menu != Menu_Type.MAIN)
+            return;
 
-        archive_animation_t = 1f;
-        panel_archive_start_position = panel_archive.position;
-        panel_archive_start_rotation = panel_archive.rotation;
+        // Não inicia créditos no meio de outra transição.
+        if (archive_animation_t > 0f
+            || file_animation_t > 0f
+            || quit_menu_animation_t > 0f)
+            return;
+
+        if (!conferir_creditos())
+            return;
+
+        creditosAnimando = true;
+        current_menu = Menu_Type.CREDITS;
+
+        // Não aciona a animação compartilhada com Settings.
+        next_menu = Menu_Type.COUNT;
+
+        inicioCreditos = capturar_partes_creditos(grupoCreditosAnimado);
+
+        objetosOriginaisCreditos = new GameObject[]
+        {
+        main_menu,
+        fundoOriginal,
+        folhaOriginal,
+        frenteOriginal
+        };
+
+        estadosOriginaisCreditos =
+            new bool[objetosOriginaisCreditos.Length];
+
+        // Guarda os estados antes de esconder qualquer objeto.
+        for (int i = 0; i < objetosOriginaisCreditos.Length; i++)
+        {
+            estadosOriginaisCreditos[i] =
+                objetosOriginaisCreditos[i].activeSelf;
+        }
+
+        foreach (GameObject objeto in objetosOriginaisCreditos)
+            objeto.SetActive(false);
+
+        credits_menu.SetActive(false);
+        grupoCreditosAnimado.gameObject.SetActive(true);
+
+        StartCoroutine(abrir_creditos_animados());
     }
 
     public void go_to_quit_menu()
@@ -271,6 +340,18 @@ public class MainMenu : MonoBehaviour
 
     public void go_to_main_menu()
     {
+        if (creditosAnimando)
+            return;
+
+        if (current_menu == Menu_Type.CREDITS)
+        {
+            creditosAnimando = true;
+            credits_menu.SetActive(false);
+
+            StartCoroutine(fechar_creditos_animados());
+            return;
+        }
+
         quit_menu.SetActive(false);
         settings_menu.SetActive(false);
         credits_menu.SetActive(false);
@@ -290,6 +371,243 @@ public class MainMenu : MonoBehaviour
 
         panel_archive_start_position = panel_archive.position;
         panel_archive_start_rotation = panel_archive.rotation;
+    }
+
+    private bool conferir_creditos()
+    {
+        RectTransform[] grupos =
+        {
+        grupoCreditosAnimado,
+        grupoCreditosAlinhado,
+        grupoCreditosFolhaPuxada,
+        grupoCreditosFinal
+    };
+
+        foreach (RectTransform grupo in grupos)
+        {
+            if (grupo == null || grupo.childCount != 3)
+            {
+                Debug.LogError(
+                    "Créditos: cada grupo precisa ter exatamente " +
+                    "3 filhos diretos: fundo, folha e frente.",
+                    this
+                );
+                return false;
+            }
+
+            for (int i = 0; i < 3; i++)
+            {
+                if (!(grupo.GetChild(i) is RectTransform))
+                {
+                    Debug.LogError(
+                        "Créditos: as três partes precisam ter RectTransform.",
+                        this
+                    );
+                    return false;
+                }
+            }
+        }
+
+        GameObject[] originais =
+        {
+        main_menu, fundoOriginal, folhaOriginal, frenteOriginal
+    };
+
+        foreach (GameObject objeto in originais)
+        {
+            if (objeto == null)
+            {
+                Debug.LogError(
+                    "Preencha as peças originais dos créditos e Main Menu.",
+                    this
+                );
+                return false;
+            }
+
+            if (grupoCreditosAnimado.IsChildOf(objeto.transform)
+                || transform.IsChildOf(objeto.transform))
+            {
+                Debug.LogError(
+                    "Não use o Canvas nem um objeto pai da animação " +
+                    "ou do script nos campos das peças originais.",
+                    this
+                );
+                return false;
+            }
+        }
+
+        if (credits_menu == null
+            || !credits_menu.transform.IsChildOf(
+                grupoCreditosAnimado.GetChild(1))
+            || credits_menu.transform == grupoCreditosAnimado.GetChild(1))
+        {
+            Debug.LogError(
+                "Credits Menu deve apontar para o objeto Credits " +
+                "dentro da folha nova, não para a folha inteira.",
+                this
+            );
+            return false;
+        }
+
+        return true;
+    }
+
+    private IEnumerator abrir_creditos_animados()
+    {
+        yield return mover_partes_creditos(
+            capturar_partes_creditos(grupoCreditosAlinhado),
+            tempoGiroCreditos
+        );
+
+        yield return mover_partes_creditos(
+            capturar_partes_creditos(grupoCreditosFolhaPuxada),
+            tempoPuxarFolha
+        );
+
+        yield return mover_partes_creditos(
+            capturar_partes_creditos(grupoCreditosFinal),
+            tempoDeslizarPasta
+        );
+
+        credits_menu.SetActive(true);
+        creditosAnimando = false;
+    }
+
+    private IEnumerator fechar_creditos_animados()
+    {
+        yield return mover_partes_creditos(
+            capturar_partes_creditos(grupoCreditosFolhaPuxada),
+            tempoDeslizarPasta
+        );
+
+        yield return mover_partes_creditos(
+            capturar_partes_creditos(grupoCreditosAlinhado),
+            tempoPuxarFolha
+        );
+
+        yield return mover_partes_creditos(
+            inicioCreditos,
+            tempoGiroCreditos
+        );
+
+        grupoCreditosAnimado.gameObject.SetActive(false);
+
+        for (int i = 0; i < objetosOriginaisCreditos.Length; i++)
+        {
+            objetosOriginaisCreditos[i].SetActive(
+                estadosOriginaisCreditos[i]
+            );
+        }
+
+        current_menu = Menu_Type.MAIN;
+        next_menu = Menu_Type.COUNT;
+        creditosAnimando = false;
+    }
+
+    private EstadoParteCreditos[] capturar_partes_creditos(
+    RectTransform grupo)
+    {
+        EstadoParteCreditos[] estados = new EstadoParteCreditos[3];
+
+        for (int i = 0; i < 3; i++)
+        {
+            RectTransform referencia =
+                (RectTransform)grupo.GetChild(i);
+
+            RectTransform parteAnimada =
+                (RectTransform)grupoCreditosAnimado.GetChild(i);
+
+            Transform paiAnimado = parteAnimada.parent;
+
+            Vector3 escalaPai = paiAnimado.lossyScale;
+            Vector3 escalaReferencia = referencia.lossyScale;
+
+            Vector3 escalaCorrigida = new Vector3(
+                escalaReferencia.x / escalaPai.x,
+                escalaReferencia.y / escalaPai.y,
+                escalaReferencia.z / escalaPai.z
+            );
+
+            // Compensa também diferenças nas âncoras da parte animada.
+            Vector2 tamanhoPai = Vector2.zero;
+
+            if (paiAnimado is RectTransform rectPai)
+                tamanhoPai = rectPai.rect.size;
+
+            Vector2 espacoDasAncoras = Vector2.Scale(
+                tamanhoPai,
+                parteAnimada.anchorMax - parteAnimada.anchorMin
+            );
+
+            estados[i] = new EstadoParteCreditos
+            {
+                posicao = paiAnimado.InverseTransformPoint(
+                    referencia.position
+                ),
+
+                rotacao = Quaternion.Inverse(paiAnimado.rotation)
+                    * referencia.rotation,
+
+                escala = escalaCorrigida,
+
+                tamanho = referencia.rect.size - espacoDasAncoras
+            };
+        }
+
+        return estados;
+    }
+
+    private IEnumerator mover_partes_creditos(
+        EstadoParteCreditos[] destino,
+        float duracao)
+    {
+        EstadoParteCreditos[] origem =
+            capturar_partes_creditos(grupoCreditosAnimado);
+
+        float tempo = 0f;
+        duracao = Mathf.Max(0.01f, duracao);
+
+        while (tempo < duracao)
+        {
+            tempo += Time.unscaledDeltaTime;
+
+            float t = Mathf.SmoothStep(
+                0f, 1f, Mathf.Clamp01(tempo / duracao)
+            );
+
+            aplicar_posicoes_creditos(origem, destino, t);
+            yield return null;
+        }
+
+        aplicar_posicoes_creditos(origem, destino, 1f);
+    }
+
+    private void aplicar_posicoes_creditos(
+        EstadoParteCreditos[] origem,
+        EstadoParteCreditos[] destino,
+        float t)
+    {
+        for (int i = 0; i < 3; i++)
+        {
+            RectTransform parte =
+                (RectTransform)grupoCreditosAnimado.GetChild(i);
+
+            parte.localPosition = Vector3.Lerp(
+                origem[i].posicao, destino[i].posicao, t
+            );
+
+            parte.localRotation = Quaternion.Slerp(
+                origem[i].rotacao, destino[i].rotacao, t
+            );
+
+            parte.localScale = Vector3.Lerp(
+                origem[i].escala, destino[i].escala, t
+            );
+
+            parte.sizeDelta = Vector2.Lerp(
+                origem[i].tamanho, destino[i].tamanho, t
+            );
+        }
     }
 
     public void LoadGame()
