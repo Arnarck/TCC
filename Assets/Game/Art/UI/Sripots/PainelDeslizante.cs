@@ -59,7 +59,36 @@ public class PainelDeslizante : MonoBehaviour
         painel.gameObject.SetActive(true);
         animacao = StartCoroutine(Animar());
     }
+    public void Abrir()
+    {
+        Preparar();
 
+        if (!preparado || aberto)
+            return;
+
+        aberto = true;
+
+        if (animacao != null)
+            StopCoroutine(animacao);
+
+        painel.gameObject.SetActive(true);
+        animacao = StartCoroutine(Animar());
+    }
+
+    public void Fechar()
+    {
+        Preparar();
+
+        if (!preparado || !aberto)
+            return;
+
+        aberto = false;
+
+        if (animacao != null)
+            StopCoroutine(animacao);
+
+        animacao = StartCoroutine(Animar());
+    }
     private IEnumerator Animar()
     {
         Vector2 inicio = painel.anchoredPosition;
