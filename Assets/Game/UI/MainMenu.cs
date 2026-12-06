@@ -436,14 +436,10 @@ public class MainMenu : MonoBehaviour
             }
         }
 
-        if (credits_menu == null
-            || !credits_menu.transform.IsChildOf(
-                grupoCreditosAnimado.GetChild(1))
-            || credits_menu.transform == grupoCreditosAnimado.GetChild(1))
+        if (credits_menu == null)
         {
             Debug.LogError(
-                "Credits Menu deve apontar para o objeto Credits " +
-                "dentro da folha nova, não para a folha inteira.",
+                "Preencha Credits Menu com o painel de conteúdo dos créditos.",
                 this
             );
             return false;
