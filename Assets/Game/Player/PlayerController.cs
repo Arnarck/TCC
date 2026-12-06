@@ -89,6 +89,7 @@ public class PlayerController : MonoBehaviour
     private void Update()
     {
         float dt = Time.deltaTime;
+        
 
         if (show_win_t > 0f)
         {
@@ -143,7 +144,7 @@ public class PlayerController : MonoBehaviour
         }
 
 
-        if (GI.card_system.is_memorization_phase || !GI.card_system.is_player_turn || game_stopped)
+        if (GI.card_system.is_memorization_phase|| !GI.card_system.is_player_turn|| game_stopped || PainelDeslizante.CatalogoAberto)
         {
             return;
         }

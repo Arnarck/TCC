@@ -14,6 +14,9 @@ public class PainelDeslizante : MonoBehaviour
     private bool preparado;
     private bool aberto;
     private Coroutine animacao;
+    public static bool CatalogoAberto { get; private set; }
+
+    private bool retomarJogoAoFechar;
 
     void Start()
     {
@@ -40,24 +43,10 @@ public class PainelDeslizante : MonoBehaviour
 
     public void Alternar()
     {
-        Preparar();
-
-        if (!preparado)
-        {
-            Debug.LogWarning(
-                "Arraste o painel para o campo Painel.",
-                this
-            );
-            return;
-        }
-
-        aberto = !aberto;
-
-        if (animacao != null)
-            StopCoroutine(animacao);
-
-        painel.gameObject.SetActive(true);
-        animacao = StartCoroutine(Animar());
+        if (aberto)
+            Fechar();
+        else
+            Abrir();
     }
     public void Abrir()
     {
@@ -65,6 +54,19 @@ public class PainelDeslizante : MonoBehaviour
 
         if (!preparado || aberto)
             return;
+
+        // Guarda se a partida estava rodando antes de abrir.
+        if (!CatalogoAberto)
+        {
+            retomarJogoAoFechar =
+                GI.player_card_game != null
+                && !GI.player_card_game.game_stopped;
+        }
+
+        CatalogoAberto = true;
+
+        if (GI.player_card_game != null)
+            GI.player_card_game.pause_game();
 
         aberto = true;
 
@@ -113,7 +115,18 @@ public class PainelDeslizante : MonoBehaviour
         painel.anchoredPosition = destino;
 
         if (!aberto)
+        {
             painel.gameObject.SetActive(false);
+
+            // Evita que o clique no Back também seja usado na partida.
+            yield return null;
+
+            if (retomarJogoAoFechar && GI.player_card_game != null)
+                GI.player_card_game.unpause_game();
+
+            retomarJogoAoFechar = false;
+            CatalogoAberto = false;
+        }
 
         animacao = null;
     }

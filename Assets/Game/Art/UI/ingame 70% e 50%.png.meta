@@ -215,7 +215,7 @@ TextureImporter:
         width: 96
         height: 125
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -237,7 +237,7 @@ TextureImporter:
         width: 94
         height: 97
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -246,6 +246,28 @@ TextureImporter:
       bones: []
       spriteID: d47beb3c9aecf664589b7e85c7dece39
       internalID: -1449665923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ingame 70% e 50%_4
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 34
+        width: 207
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 598aafb14012f2341be882c17213aa37
+      internalID: 68868231
       vertices: []
       indices: 
       edges: []
@@ -275,6 +297,7 @@ TextureImporter:
       ingame 70% e 50%_1: -1265023222
       ingame 70% e 50%_2: 833727689
       ingame 70% e 50%_3: -1449665923
+      ingame 70% e 50%_4: 68868231
       s: 1641635620
       w: 988740680
   mipmapLimitGroupName: 
